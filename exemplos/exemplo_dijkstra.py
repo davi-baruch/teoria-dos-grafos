@@ -1,16 +1,18 @@
 ## Exemplo simples do algoritmo de dijkstra
 
 grafo = {
-    'A': {'B': 8, 'C': 2, 'D': 5, 'E': 4},
-    'B': {'D': 7, 'E': 10},
-    'C': {'D': 3},
-    'D': {'E': 2},
-    'E': {},
+    'A': {'B': 4, 'C': 2},
+    'B': {'D': 5, 'C': 1},
+    'C': {'D': 8, 'E': 10},
+    'D': {'E': 2, 'F': 6},
+    'E': {'F': 3},
+    'F': {},
 }
 
 def dijkstra(grafo, inicio, destino):
-    if destino not in grafo:
+    if inicio not in grafo or destino not in grafo:
         print("Vértice inválido")
+        return None
 
     # Começa com todos os vértice igual a infinito
     distancias = {vertice: float("inf") for vertice in grafo}
@@ -42,16 +44,21 @@ def dijkstra(grafo, inicio, destino):
         # Marca o vértice como visitado
         nao_visitados.remove(atual)
 
-        # Reconstrói o caminho de trás pra frente
-        menor_caminho = []
-        passo = destino
+    if distancias[destino] == float("inf"):
+        return None
 
-        while passo is not None:
-            menor_caminho.insert(0, passo)
+    # Reconstrói o caminho de trás pra frente
+    menor_caminho = []
+    passo = destino
 
-            if passo == inicio:
-                break
+    while passo != inicio:
+        menor_caminho.insert(0, passo)
+        passo = predecessores[passo]
 
-            passo = predecessores[passo]
+    menor_caminho.insert(0, inicio)
 
     return distancias[destino], menor_caminho
+        
+resultado = dijkstra(grafo, "A", "F")
+
+print("Menor caminho: ", resultado)

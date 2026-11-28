@@ -53,7 +53,3 @@ def dijkstra(grafo, inicio, destino):
             menor_caminho.insert(0, inicio)
 
     return distancias[destino], menor_caminho
-        
-resultado = dijkstra(grafo, "A", "E")
-
-print(resultado)

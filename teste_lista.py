@@ -1,4 +1,4 @@
-from grafo_lista_adj_test_nao_dir import MeuGrafo
+from tests.grafo_lista_adj_test_nao_dir import MeuGrafo
 
 grafo = MeuGrafo()
 

@@ -45,11 +45,13 @@ def dijkstra(grafo, inicio, destino):
         # Reconstrói o caminho de trás pra frente
         menor_caminho = []
         passo = destino
-        while passo in predecessores:
-            menor_caminho.insert(0, passo)
-            passo = predecessores[passo]
 
-        if menor_caminho:
-            menor_caminho.insert(0, inicio)
+        while passo is not None:
+            menor_caminho.insert(0, passo)
+
+            if passo == inicio:
+                break
+
+            passo = predecessores[passo]
 
     return distancias[destino], menor_caminho
